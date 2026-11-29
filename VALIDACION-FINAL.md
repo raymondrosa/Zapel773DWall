@@ -1,7 +1,7 @@
 # VALIDACIÓN FINAL · Zapel773DWall + núcleo nativo Rust
 
-**Documento maestro de verificación.** Fecha: 2026-11-13 · actualizado 2026-11-27 con la app **rev1**.
-Zona: America/La_Paz.
+**Documento maestro de verificación.** Fecha: 2026-11-13 · actualizado 2026-11-27 (rev1) y 2026-11-28 (rev2:
+plano guía + correcciones de viento/modal). Zona: America/La_Paz.
 Alcance: app web (`Zapel773DWall-index.html`), app de escritorio Electron (`desktop/`), núcleo
 nativo Rust (`rust-solver/`), informes nativos y empaquetado. Este documento sustituye como
 referencia a `Validacion-Modelo-Completo.md` (que queda como ficha resumida del modelo completo).
@@ -12,16 +12,17 @@ referencia a `Validacion-Modelo-Completo.md` (que queda como ficha resumida del 
 
 | Artefacto | Identificador |
 |---|---|
-| Núcleo nativo definitivo | `rust-solver/target/release/zapel_solver.exe` · **SHA-256 `D6BEB78BF9C4BBEDEC4D39C5209A3E56F3D1F5FC26CAC65496CBF2928E087609`** · 1.034.923 B · 2026-11-13 12:56:51 |
-| Solver empaquetado | `desktop/dist/Zapel773DWall-win32-x64/resources/zapel_solver.exe` · **mismo SHA-256** · 1.034.923 B |
+| Núcleo nativo definitivo | `rust-solver/target/release/zapel_solver.exe` · **SHA-256 `CBC0571A3E09E84EC59E3C5D2C1F6FAD455861F4B93F05B8EBC53EE914F45C61`** · 1.035.435 B · 2026-11-28 (rev2) |
+| Solver empaquetado | `desktop/dist/Zapel773DWall-win32-x64/resources/zapel_solver.exe` · **mismo SHA-256** · 1.035.435 B |
 | Copia de trabajo del solver | `desktop/resources/zapel_solver.exe` · mismo SHA-256 |
-| App web | `Zapel773DWall-index.html` · SHA-256 `AE942B19E51637B5BACD46613BA382A824C42B0D63620CC0C5E10AA68F308669` · **421.414 B** (rev1, 2026-11-27) |
+| App web | `Zapel773DWall-index.html` · SHA-256 `027B2194A765F484BF36040072CA686E8D545979FDA545A3CB48475EC9706985` · **1.077.114 B** (rev2 con plano guía, 2026-11-28) |
 | Copia empaquetada de la app | `desktop/app.html` · **mismo SHA-256** (byte a byte) · el `app.asar` del paquete lleva la misma huella de integridad para `app.html`; también está sincronizada en `github-package/src/Zapel773DWall.html` |
-| Paquete Electron | `desktop/dist/Zapel773DWall-win32-x64/resources/app.asar` · SHA-256 `1E255B5F0BECFC5D451E9D9166A99DCE1CEA94992296D787203D48383872BC41` · 432.819 B · 2026-11-27 11:16 |
-| Ejecutable de escritorio | `desktop/dist/Zapel773DWall-win32-x64/Zapel773DWall.exe` · SHA-256 `BA9A34063DA0A2CE7A0DE76BDE51654310F9EC6597C1DBD3ECD0AC0B450143FD` · 249.270.272 B |
-| ZIP de distribución | `Zapel773DWall-Escritorio.zip` · SHA-256 `897644A53DA1C2761E661BD30A45952C57D7F84D3EF104074C3995A1C46B7756` · 158.519.411 B · 74 entradas · 2026-11-27 11:17 · incluye `Zapel773DWall-win32-x64\resources\zapel_solver.exe` (1.034.923 B, mismo SHA) |
+| Paquete Electron | `desktop/dist/Zapel773DWall-win32-x64/resources/app.asar` · SHA-256 `73E7FB57855E44079A06518C007543E1206F2B39445E8544E720DDEC0DB3928D` · 1.088.523 B · 2026-11-28 20:54 |
+| Ejecutable de escritorio | `desktop/dist/Zapel773DWall-win32-x64/Zapel773DWall.exe` · SHA-256 `3BB56FC6888C38CF5E9C9BCBEA5E98F2F2A932BAE86658C5AFD6026F1522BD69` · 249.270.272 B |
+| ZIP de distribución | `Zapel773DWall-Escritorio.zip` · SHA-256 `DE35FF123D3568D347A2989C938807D51CB7FA47789A5EB557F8F4954D44A2B1` · 158.945.748 B · 74 entradas · 2026-11-28 20:55 · incluye `Zapel773DWall-win32-x64\resources\zapel_solver.exe` (1.035.435 B, mismo SHA) |
+| Plano guía (código fuente) | `tools/underlay/dxf.js` 70.998 B · `tools/underlay/pdf-integration.js` 34.599 B · payload PDF.js 507.969 B · `tools/underlay/patch-app.py` (constructor reproducible) |
 | Modelo de validación completa | `Zapel773DWall-modelo-completo.json` · SHA-256 `3B323D6FAAE542FF57AEEC1F577DDAB845B17D526885C01DE73366DE6ADDD022` · 408 nudos · 496 barras · 88 muros · 4 losas · 4 cargas de área · 12.882 GDL |
-| Herramientas | `tools/oracle/run.js` (oráculo) · `tools/diff.js` (diferencial) · `tools/verify/sismo.js` + `tools/verify/render-md.js` (banco sísmico) |
+| Herramientas | `tools/oracle/run.js` (oráculo) · `tools/diff.js` (diferencial) · `tools/verify/sismo.js` + `tools/verify/render-md.js` (banco sísmico) · `tools/verify/underlay-*.js` (plano guía) |
 | Entorno de verificación | Windows; Edge/Chrome headless para el oráculo; `cargo 1.99.1` / `rustc 1.99.1` |
 
 ---
@@ -134,6 +135,53 @@ anterior y contra el núcleo Rust:
 
 ---
 
+### 2.8 Validación de la app rev2 (2026-11-28): IA revisión-1 + plano guía
+
+Esta actualización incorpora `Zapel773DWall-revision-1.html` (mejoras de IA y correcciones del motor) y añade el
+**plano guía PDF/DXF**. La app publicada es la base revision-1 + el módulo de plano, construida de forma
+reproducible con `tools/underlay/patch-app.py`.
+
+**Cambios de motor de revision-1** (verificados contra la app rev1):
+
+- `analyze(keepK, modalOnly, modalForces)` + `aplicaModal`: las respuestas modales se calculan con
+  `modalOnly=true` (sin cargas gravitatorias) y el CQC ya no suma la deformada estática. Efecto medido: m-02 X
+  dmax pasa de `0,00395014058344` a `0,00394246305943`; en `m-03-walls` (muros rígidos) el dmax modal pasa de
+  `11,179 m` (patología por la deformada gravitatoria en el CQC) a `0,012619 m`.
+- `vientoCalc`: `pW = qz·G·Cpw − qh·GCpi`, `pL = qh·G·Cpl − qh·GCpi` (se elimina el G extra en `GCpi`), y
+  `Vbase/Mbase` pasan a ser la **envolvente** de X e Y, con `VbaseX/VbaseY/MbaseX/MbaseY` explícitos. `pN` no
+  cambia (GCpi se cancela). En m-02: Vbase `65,30 → 97,95 kN` (envolvente Y); los casos direccionales se
+  mantienen.
+- UI: hasta **20 modos**; mejoras del asistente IA (especificaciones por nivel, techo inclinado, edición del
+  modelo existente, deshacer, proveedores y registro). No se eliminó ninguna función de la app rev1.
+
+**Paridad Rust ↔ app rev2:** el solver se actualizó (`wind.rs`, `spectrum.rs`, `report.rs`) y `cargo test
+--release` da **16/16**. Banco completo sobre la app publicada final:
+`tools/reports/sismo-verify-final-rev2c.md` → **9/9 PASS · 1.120 filas · 0 fallos · 28 n/a** (los 28 n/a son
+preexistentes: m-01 modal no converge en la app y patología de m-03-walls). Diferencial estático m-02 11/11 y
+m-08 all 94/94. Modelo completo de viento con el binario nuevo: qh `63,66948 psf`, VbaseX `477,579 kN`,
+VbaseY `612,207 kN`, MbaseX `4.243,793 kN·m`, MbaseY `5.434,376 kN·m`.
+
+**Plano guía:**
+
+- **DXF** con parser propio (UMD, 70.998 B, sin dependencias): LINE, LWPOLYLINE+bulge, POLYLINE, CIRCLE, ARC,
+  ELLIPSE, SPLINE, INSERT/MINSERT anidado, HATCH, TEXT, capas y unidades; 10 fixtures y **234/234 pruebas**; DXF
+  de 10,34 MB / 150.000 líneas en 1,1–1,6 s.
+- **PDF** con PDF.js 3.11.174 incrustado (Apache-2.0; payload compacto gzip+base64 de 507.969 B; sin CDN y sin
+  red). Evidencia Edge `file://`: Manual de 23 páginas; p1 a 2500 px → 2500×3536 JPEG 559.327 B; 23/23 pruebas,
+  0 peticiones de red. En la app se usa `workerMode:'src'` (worker precargado en el hilo principal) porque
+  Chromium bloquea `importScripts(blob:)` en origen `null`; coste de ~350 ms por página A4 a 1600 px.
+- **Integración en la app**: 33/33 comprobaciones de estado/dibujo/persistencia y 14/14 de importación real
+  PDF/DXF (`tools/verify/underlay-*.js`), sin red, con guardado/restauración del plano en el JSON del modelo
+  (`PLANO`). El plano no entra en análisis, revisión, sismo ni viento.
+- Límites documentados: solo DXF ASCII; HATCH sin relleno; TEXT sin fuentes; PDF sin cmaps CJK; render PDF en
+  hilo principal en `file://`/Electron.
+
+**Despliegue:** huella `027B2194…706985` (1.077.114 B) en `Zapel773DWall-index.html`, `desktop/app.html` y
+`github-package/src/Zapel773DWall.html`; escritorio y ZIP regenerados (§1). Documentación técnica:
+[`PLANO-GUIA.md`](PLANO-GUIA.md), `tools/underlay/DXF-README.md`, `tools/underlay/PDF-README.md`.
+
+---
+
 ## 3. Resultados del modelo completo
 
 Parámetros: app con sus valores por defecto (`SDS=0,733333`, `SD1=0,426667`, `TL=8 s`, `R=8`, `Ie=1`,
@@ -203,7 +251,8 @@ cumplen. Tiempo de cálculo ≈4,7 s.
 | V / exposición | 165 mph / C |
 | **qh** | **63,6695 psf** |
 | **Cortante basal X / Y** | **477,58 kN** / **612,21 kN** |
-| **Momento de vuelco** | **4.243,79 kN·m** |
+| **Vuelco X / Y** | **4.243,79 kN·m** / **5.434,38 kN·m** |
+| **Envolvente Vbase / Mbase** | **612,21 kN** / **5.434,38 kN·m** |
 | Casos | 4 (±X, ±Y) |
 | Niveles con viento | **8** |
 | dmax de la envolvente | 0,04701 m (1,8506 in) |
@@ -231,6 +280,9 @@ el JSON; el informe nativo lista niveles y derivas. Tiempo de cálculo ≈2,0 s.
 | Integración Electron ↔ Rust | §2.6 y `rust-solver/INTEGRACION.md` | **PASS** |
 | Empaquetado reproducible | `.exe` y `app.asar` sincronizados; `package` ignora `dist/` y `node_modules` | **PASS** |
 | App rev1 (revisión del modelo + IA local) | motor idéntico; 1.066 métricas PASS; smoke 50/50 web y 54/54 escritorio (§2.7) | **PASS** |
+| App rev2 (IA revisión-1 + plano guía) | motor con correcciones de modal/viento; 1.120 métricas PASS; smoke 50/50 + 54/54; underlay 33/33 + importación 14/14 (§2.8) | **PASS** |
+| Plano guía DXF | parser propio, 234/234 pruebas, 10 fixtures, 10 MB/150k líneas en ~1,5 s | **PASS** |
+| Plano guía PDF | PDF.js 3.11.174 incrustado, 23/23 pruebas, 0 red, 0,5 MB de payload | **PASS** |
 | Informes nativos | 4 informes regenerados con el binario definitivo | **PASS** |
 | `cargo test` | 16 pruebas unitarias | **PASS** (16/16) |
 
@@ -239,7 +291,7 @@ el JSON; el informe nativo lista niveles y derivas. Tiempo de cálculo ≈2,0 s.
 ## 5. Veredicto global
 
 El núcleo nativo **reproduce a la app** dentro de tolerancia en todos los casos verificables
-(**1.066/1.066 métricas** en sísmo/modal/viento y **54/54 fixtures** estáticos sin regresión), resuelve
+(**1.120/1.120 métricas** en sísmo/modal/viento y **54/54 fixtures** estáticos sin regresión), resuelve
 modelos que la app densa no puede (12.882 GDL), mantiene el equilibrio global y está integrado y empaquetado
 de forma reproducible. **La única limitación de fondo que queda es física/de modelado, no de implementación:
 la participación modal del modelo completo es del 34 %, por lo que su análisis modal no es apto para diseño
@@ -286,26 +338,35 @@ replica sólo cuando se trata de paridad de salida.
 ## 8. Reproducción
 
 ```powershell
-# 0) compilar el núcleo (genera rust-solver/target/release/zapel_solver.exe)
+# 0) compilar el núcleo (en OneDrive usar CARGO_TARGET_DIR externo)
 cd rust-solver
-cargo build --release
+$env:CARGO_TARGET_DIR='C:\Users\Raymond\zapel-build-target'; cargo build --release
 cd ..
 
 # 1) oráculo de la app (requiere Edge o Chrome; headless)
 node tools/oracle/run.js --model tools/models/m-02-2story.json --mode all --out tools/models/out/m-02-app.json
 
-# 2) diferencial estático app vs Rust
-node tools/diff.js --model tools/models/m-02-2story.json --mode all
+# 2) diferencial app vs Rust (usa ZAPEL_APP para apuntar a la app publicada)
+$env:ZAPEL_APP = (Resolve-Path 'Zapel773DWall-index.html').Path
+node tools/diff.js --model tools/models/m-08-3d-frame.json --mode all
 
-# 3) banco sísmico/modal/viento completo (9 casos, 1.066 métricas)
-node tools/verify/sismo.js --tag final
-node tools/verify/render-md.js --tag final
-#    salidas: tools/reports/sismo-verify-final.json / .md
+# 3) banco sísmico/modal/viento completo (9 casos, 1.120 métricas)
+node tools/verify/sismo.js --tag final-rev2b
+node tools/verify/render-md.js --tag final-rev2b
+#    salidas: tools/reports/sismo-verify-final-rev2c.json / .md
 
-# 3b) prueba de la app candidata (revisión + IA local + puente Rust simulado)
-node tools/verify/rev1-smoke.js --app Zapel773DWall-IA-index-rev1.html
-node tools/verify/rev1-smoke.js --app Zapel773DWall-IA-index-rev1.html --desktop
-#    salida: tools/reports/rev1-smoke.json
+# 3b) app: revisión + IA + puente Rust simulado
+node tools/verify/rev1-smoke.js
+node tools/verify/rev1-smoke.js --desktop
+
+# 3c) plano guía: estado/persistencia, importación real PDF/DXF, parser DXF
+node tools/verify/underlay-smoke.js
+node tools/verify/underlay-io-smoke.js
+node tools/underlay/dxf-test.js
+#    salidas: tools/reports/underlay-*.json
+
+# 3d) reconstruir la app con plano guía desde la base revision-1
+python tools/underlay/patch-app.py --base Zapel773DWall-revision-1.html --out Zapel773DWall-index.html
 
 # 4) modelo completo (12.882 GDL) con informes nativos
 .\rust-solver\target\release\zapel_solver.exe Zapel773DWall-modelo-completo.json --report Informe-Rust-Estatico.html
@@ -322,7 +383,8 @@ cd ..\desktop; pnpm run package
 
 Comprobaciones mínimas esperadas al repetir §8-4: `dmax = 0,04722 m`, `ΣRz = −104.839,03 kN`,
 `W = 88.619,69 kN`, `ELF V = 6.867,07 kN`, `ELF T = 0,6883 s`, `modal kesc = 11,6327` con las dos
-advertencias de participación, `qh = 63,6695 psf`, `Vbase = 477,58 kN`, `Mbase = 4.243,79 kN·m`.
+advertencias de participación, `qh = 63,6695 psf`, `VbaseX = 477,58 kN`, `VbaseY = 612,21 kN`,
+`MbaseX = 4.243,79 kN·m`, `MbaseY = 5.434,38 kN·m` (envolvente `Vbase/Mbase` = Y).
 
 ---
 
@@ -330,12 +392,18 @@ advertencias de participación, `qh = 63,6695 psf`, `Vbase = 477,58 kN`, `Mbase 
 
 - Auditorías/tareas: `AUDITORIA-INTEGRACION.md`, `AUDITORIA-INTEGRACION-FIXES.md`,
   `rust-solver/AUDITORIA-ESTATICO.md`, `rust-solver/AUDITORIA-ESTATICO-FIXES.md`,
-  `rust-solver/AUDITORIA-SISMO.md`, `rust-solver/AUDITORIA-SISMO-VERIFICACION.md`.
-- Banco sísmico: `tools/reports/sismo-verify-final.{json,md}`, `sismo-verify-rev1-publicada.{json,md}` (app rev1) y pasadas `p1…p7`, `final2`.
-- App rev1: `tools/verify/rev1-smoke.js`, `tools/reports/rev1-smoke.json`, `tools/reports/rev1-deploy-m02.md`, `tools/reports/rev1-deploy-m08.md`.
+  `rust-solver/AUDITORIA-SISMO.md`, `rust-solver/AUDITORIA-SISMO-VERIFICACION.md`,
+  `rust-solver/AUDITORIA-SISMO-VERIFICACION-REV2.md`.
+- Banco sísmico: `tools/reports/sismo-verify-final.{json,md}`, `sismo-verify-rev1-publicada.{json,md}` (app rev1),
+  `sismo-verify-final-rev2c.{json,md}` (app rev2 final) y pasadas `p1…p7`, `final2`.
+- App rev1/rev2: `tools/verify/rev1-smoke.js`, `tools/reports/rev1-smoke*.json`,
+  `tools/reports/rev1-deploy-m02.md`, `rev1-deploy-m08.md`, `final-rev2c-m08.md`.
+- Plano guía: `tools/verify/underlay-smoke.js`, `underlay-io-smoke.js`, `underlay-api-smoke.js`,
+  `tools/reports/underlay-*.json`, `tools/underlay/dxf-test.js` (234/234),
+  `tools/underlay/pdf-proto/test/out-cdp/` (evidencia PDF), `PLANO-GUIA.md`.
 - Suite estática: `tools/models/out/*` (oráculo), `tools/models/out-fix/*` (candidato),
   `tools/reports/static-m-*.md`, `final2-all-m-02.md`, `final2-all-m-08.md`, `mat-final.md` (matre con peso propio), `walls-final.md`.
 - Informes nativos: `Informe-Rust-Estatico.html`, `Informe-Rust-ELF.html`, `Informe-Rust-Sismo.html`,
-  `Informe-Rust-Viento.html`.
+  `Informe-Rust-Viento.html`; modelo completo de viento: `tools/reports/rev2-viento-modelo-completo.json`.
 - Ficha resumida del modelo completo: `Validacion-Modelo-Completo.md`.
-- Integración: `rust-solver/INTEGRACION.md`; escritorio: `README_DESKTOP.md`.
+- Integración: `rust-solver/INTEGRACION.md`; escritorio: `README_DESKTOP.md`; plano guía: `PLANO-GUIA.md`.
